@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster Pro | Interactive Quiz App</title>
+    <meta name="description" content="A premium interactive quiz application with a stunning design and real-time scoring.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen">
+            <div class="card glass">
+                <div class="icon-header">
+                    <i class="fas fa-brain gradient-text"></i>
+                </div>
+                <h1 class="outfit-font">Welcome to QuizMaster</h1>
+                <p>Test your knowledge with our premium interactive quiz. Are you ready?</p>
+                <button id="start-btn" class="primary-btn">
+                    <span>Start Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen hidden">
+            <div class="card glass quiz-card">
+                <header class="quiz-header">
+                    <div class="quiz-info">
+                        <span id="question-count">Question 1 of 10</span>
+                        <div class="timer-badge">
+                            <i class="far fa-clock"></i>
+                            <span id="timer">15</span>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+                </header>
+
+                <div id="question-container">
+                    <h2 id="question-text" class="outfit-font">Loading question...</h2>
+                    <div id="options-container" class="options-grid">
+                        <!-- Options will be injected here -->
+                    </div>
+                </div>
+
+                <footer class="quiz-footer">
+                    <button id="next-btn" class="primary-btn hidden">
+                        <span>Next Question</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen hidden">
+            <div class="card glass result-card">
+                <div class="confetti-container"></div>
+                <div class="icon-header">
+                    <i id="result-icon" class="fas fa-trophy gradient-text"></i>
+                </div>
+                <h2 class="outfit-font">Quiz Completed!</h2>
+                <div class="score-display">
+                    <span class="score-label">Your Score</span>
+                    <div class="score-circle">
+                        <span id="final-score">0</span>
+                        <small>/ <span id="total-questions">10</span></small>
+                    </div>
+                </div>
+                <p id="result-message">Great job! You've successfully finished the quiz.</p>
+                <button id="restart-btn" class="outline-btn">
+                    <i class="fas fa-rotate-left"></i>
+                    <span>Try Again</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
